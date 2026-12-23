@@ -405,11 +405,19 @@
 
   /* ---------- videos ---------- */
 
+  /* flex, so a short last row sits centred */
   .video__grid{
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(16px, 2.4vw, 26px);
-    align-items: start;
+    --cols: 3;
+    --gap: clamp(16px, 2.4vw, 26px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+    align-items: flex-start;
+  }
+  .video__grid > *{
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    min-width: 0;
   }
 
   /* featured vertical reel — shot on a phone, so the frame keeps it upright
@@ -531,6 +539,27 @@
     text-transform: uppercase;
     color: #6E6668;
     margin: 0;
+  }
+
+  /* ---------- photos ---------- */
+
+  .photo__grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 26px);
+    align-items: start;
+    max-width: 820px;
+    margin-inline: auto;
+  }
+  .shot{
+    margin: 0;
+    border: 1px solid var(--crimson-dk);
+    background: #000;
+  }
+  .shot img{
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   /* ---------- packages ---------- */
@@ -733,7 +762,7 @@
   /* ---------- narrow screens ---------- */
 
   @media (max-width: 1000px) and (min-width: 721px){
-    .video__grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .video__grid{ --cols: 2; }
   }
 
   @media (max-width: 860px){
@@ -747,7 +776,8 @@
   }
 
   @media (max-width: 720px){
-    .video__grid{ grid-template-columns: minmax(0, 1fr); }
+    .video__grid{ --cols: 1; }
+    .photo__grid{ grid-template-columns: minmax(0, 1fr); }
     .reel,
     .video__stack{ max-width: 320px; margin-inline: auto; width: 100%; }
     .pack__grid{ grid-template-columns: minmax(0, 1fr); }
@@ -939,9 +969,55 @@
           </p>
         </div>
 
-        <!-- To add a fourth clip, copy one of the blocks above and point it at a new
-             file in  — or paste an embed in a <div class="slot"> instead. -->
+        <div class="reel reveal" style="--d:140ms">
+          <div class="reel__frame">
+            <video
+              src="https://res.cloudinary.com/dbmff8ywy/video/upload/v1798015839/WhatsApp_Video_2026-12-22_at_14.59.09_rlzffm.mp4"
+              poster="https://res.cloudinary.com/dbmff8ywy/video/upload/so_0/v1798015839/WhatsApp_Video_2026-12-22_at_14.59.09_rlzffm.jpg"
+              controls
+              playsinline
+              preload="metadata"
+              title="Raavish — On stage"></video>
+          </div>
+          <p class="reel__cap">
+            <b>On stage</b>
+            <span data-duration></span>
+          </p>
+        </div>
 
+        <div class="reel reveal" style="--d:240ms">
+          <div class="reel__frame">
+            <video
+              src="https://res.cloudinary.com/dbmff8ywy/video/upload/v1798015797/WhatsApp_Video_2026-12-22_at_14.59.09_2_szqjni.mp4"
+              poster="https://res.cloudinary.com/dbmff8ywy/video/upload/so_0/v1798015797/WhatsApp_Video_2026-12-22_at_14.59.09_2_szqjni.jpg"
+              controls
+              playsinline
+              preload="metadata"
+              title="Raavish — Live session"></video>
+          </div>
+          <p class="reel__cap">
+            <b>Live session</b>
+            <span data-duration></span>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHOTOS ===================== -->
+  <section class="section" id="photos">
+    <div class="shell">
+      <p class="eyebrow reveal">Gallery</p>
+      <h2 class="head reveal" style="--d:80ms">In the moment</h2>
+
+      <div class="photo__grid">
+        <figure class="shot reveal" style="--d:140ms">
+          <img src="https://res.cloudinary.com/dbmff8ywy/image/upload/f_auto,q_auto/v1798016123/WhatsApp_Image_2026-12-23_at_14.23.57_src8f6.jpg" alt="Raavish — photo 1" loading="lazy">
+        </figure>
+        <figure class="shot reveal" style="--d:240ms">
+          <img src="https://res.cloudinary.com/dbmff8ywy/image/upload/f_auto,q_auto/v1798016104/WhatsApp_Image_2026-12-23_at_14.23.57_1_g9tisx.jpg" alt="Raavish — photo 2" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>
@@ -960,19 +1036,19 @@
         <article class="pack reveal" style="--d:180ms">
           <h3 class="pack__name">Solo</h3>
           <p class="pack__line">Singer + guitar</p>
-          <p class="pack__price">₹10,000/-</p>
+          <p class="pack__price">₹20,000/-</p>
         </article>
 
         <article class="pack reveal" style="--d:260ms">
           <h3 class="pack__name">Duo</h3>
-          <p class="pack__line">Cajon + singer + guitar</p>
-          <p class="pack__price">₹15,000/-</p>
+          <p class="pack__line">Singer + guitar + cajon</p>
+          <p class="pack__price">₹25,000/-</p>
         </article>
 
         <article class="pack reveal" style="--d:340ms">
           <h3 class="pack__name">Trio</h3>
           <p class="pack__line">Keyboardist + cajon + singer + guitar</p>
-          <p class="pack__price">₹20,000/-</p>
+          <p class="pack__price">₹30,000/-</p>
         </article>
 
         <article class="pack reveal" style="--d:420ms">
@@ -986,8 +1062,7 @@
       <div class="pack__terms reveal" style="--d:500ms">
         <span>Please note</span>
         <p>
-          Prices are for Mumbai location only. For outside Mumbai, travelling and sound
-          charges are separate.
+          Prices are for Mumbai location only and include a sound system with one 1000 watt speaker. For outside Mumbai and larger gatherings, charges will vary as per the requirement.
         </p>
       </div>
     </div>
@@ -1058,6 +1133,17 @@
 
     items.forEach(function (el) { io.observe(el); });
   }
+
+  /* ---- fill in clip lengths from the video files ------------------------ */
+  document.querySelectorAll("[data-duration]").forEach(function (label) {
+    var video = label.closest(".reel").querySelector("video");
+    function show() {
+      var t = Math.round(video.duration);
+      if (isFinite(t)) label.textContent = Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2);
+    }
+    if (video.readyState >= 1) show();
+    else video.addEventListener("loadedmetadata", show);
+  });
 
   /* ---- top bar hairline once you leave the hero ----------------------- */
   var bar = document.getElementById("bar");
