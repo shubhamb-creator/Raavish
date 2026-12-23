@@ -928,6 +928,9 @@
     .wa-float{ width: 50px; height: 50px; right: 14px; }
     .book .wa{ width: 100%; justify-content: center; }
   }
+
+  /* an odd last package takes the full row */
+  .pack__grid > .pack:last-child:nth-child(odd){ grid-column: 1 / -1; }
 </style>
 
 <!-- Adds the .js hook so the pop-in reveals only hide content when JS can bring it back. -->
@@ -1156,16 +1159,15 @@
           <p class="pack__price">₹25,000/-</p>
         </article>
 
-        <article class="pack reveal" style="--d:340ms">
-          <h3 class="pack__name">Trio</h3>
-          <p class="pack__line">Keyboardist + cajon + singer + guitar</p>
-          <p class="pack__price">₹30,000/-</p>
+        <article class="pack reveal" style="--d:380ms">
+          <h3 class="pack__name">4-Piece Band</h3>
+          <p class="pack__price">₹40,000/-</p>
         </article>
 
         <article class="pack reveal" style="--d:420ms">
           <h3 class="pack__name">5-Piece Band</h3>
           <p class="pack__line">Full band with drum kit</p>
-          <p class="pack__price">₹50,000/-</p>
+          <p class="pack__price">₹70,000/-</p>
         </article>
 
       </div>
@@ -1173,7 +1175,7 @@
       <div class="pack__terms reveal" style="--d:500ms">
         <span>Please note</span>
         <p>
-          Prices are for Mumbai location only and include a sound system with one 1000 watt speaker. For outside Mumbai and larger gatherings, charges will vary as per the requirement.
+          Prices are for Mumbai location only. For outside Mumbai and larger gatherings, charges will vary as per the requirement.
         </p>
       </div>
     </div>
