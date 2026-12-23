@@ -591,11 +591,8 @@
 
   .photo__grid{
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(16px, 2.4vw, 26px);
-    align-items: start;
-    max-width: 820px;
-    margin-inline: auto;
   }
   .shot{
     margin: 0;
@@ -605,8 +602,10 @@
   .shot img{
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
   }
+  .swipe{ display: none; }
 
   /* ---------- packages ---------- */
 
@@ -874,6 +873,61 @@
   h2.head, .hero__name, .book__head, .pack__name, .slot__title{
     overflow-wrap: break-word;
   }
+
+  /* sections are only as tall as their content, so no blank gaps */
+  .section{ min-height: 0; padding-block: clamp(64px, 9vh, 100px); }
+
+  /* ---------- phones ---------- */
+  @media (max-width: 720px){
+    .section{ padding-block: 52px; }
+
+    /* videos and photos become swipeable rows */
+    .swipe{
+      display: block;
+      margin: -8px 0 14px;
+      font-family: var(--mono);
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .video__grid,
+    .photo__grid{
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+      padding-bottom: 10px;
+    }
+    .video__grid > *,
+    .photo__grid > *{
+      flex: 0 0 78%;
+      max-width: 320px;
+      margin: 0;
+      scroll-snap-align: start;
+    }
+    .js .video__grid > .reveal,
+    .js .photo__grid > .reveal{ opacity: 1; transform: none; }
+
+    /* compact package cards: name and price side by side */
+    .pack{
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4px 12px;
+      padding: 18px;
+    }
+    .pack__name{ grid-column: 1; }
+    .pack__line{ grid-column: 1 / -1; grid-row: 2; }
+    .pack__price{ grid-column: 2; grid-row: 1; margin: 0; font-size: 1.15rem; }
+
+    .wa-float{ width: 50px; height: 50px; right: 14px; }
+    .book .wa{ width: 100%; justify-content: center; }
+  }
 </style>
 
 <!-- Adds the .js hook so the pop-in reveals only hide content when JS can bring it back. -->
@@ -968,6 +1022,7 @@
       <p class="eyebrow reveal">Watch</p>
       <h2 class="head reveal" style="--d:80ms">Live &amp; unfiltered</h2>
 
+      <p class="swipe">Swipe for more →</p>
       <div class="video__grid">
 
         <!-- Live acoustic set — raavish-reel.mp4 -->
@@ -1063,12 +1118,16 @@
       <p class="eyebrow reveal">Gallery</p>
       <h2 class="head reveal" style="--d:80ms">In the moment</h2>
 
+      <p class="swipe">Swipe for more →</p>
       <div class="photo__grid">
         <figure class="shot reveal" style="--d:140ms">
           <img src="https://res.cloudinary.com/dbmff8ywy/image/upload/f_auto,q_auto/v1798016123/WhatsApp_Image_2026-12-23_at_14.23.57_src8f6.jpg" alt="Raavish — photo 1" loading="lazy">
         </figure>
         <figure class="shot reveal" style="--d:240ms">
           <img src="https://res.cloudinary.com/dbmff8ywy/image/upload/f_auto,q_auto/v1798016104/WhatsApp_Image_2026-12-23_at_14.23.57_1_g9tisx.jpg" alt="Raavish — photo 2" loading="lazy">
+        </figure>
+        <figure class="shot reveal" style="--d:340ms">
+          <img src="https://res.cloudinary.com/dbmff8ywy/image/upload/f_auto,q_auto/v1798058836/WhatsApp_Image_2026-12-24_at_02.15.59_csgbbb.jpg" alt="Raavish — photo 3" loading="lazy">
         </figure>
       </div>
     </div>
